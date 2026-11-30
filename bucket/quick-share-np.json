@@ -1,0 +1,53 @@
+{
+    "version": "1.0.2757.0",
+    "description": "Transfer files between nearby Android devices and Windows PCs.",
+    "homepage": "https://www.android.com/better-together/quick-share-app/",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://dl.google.com/release2/Nearby/adxmodzecvn47pv26t6p7cldf2ja_1.0.2757.0/better_together.msi#/setup.msi_",
+            "hash": "9b1c6f99fa9e317622a969f5a25e4187263be26891ad849daa58e254279574b1"
+        }
+    },
+    "pre_install": "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }",
+    "installer": {
+        "script": [
+            "$msi = Join-Path $dir 'setup.msi'",
+            "Move-Item -LiteralPath (Join-Path $dir 'setup.msi_') -Destination $msi -Force -ErrorAction Stop",
+            "$result = Start-Process msiexec.exe -ArgumentList ('/i \"{0}\" /qn /norestart' -f $msi) -Wait -PassThru -ErrorAction Stop",
+            "if ($result.ExitCode -notin 0, 3010) { throw \"Quick Share installation failed ($($result.ExitCode)).\" }",
+            "Remove-Item -LiteralPath $msi -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "pre_uninstall": "if (!(is_admin)) { throw \"$app requires admin rights to $cmd\" }",
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'update') { return }",
+            "$windowsInstaller = New-Object -ComObject WindowsInstaller.Installer",
+            "$products = $windowsInstaller.RelatedProducts('{D23F687E-D500-4BFF-8C2E-D3417ECE5F27}')",
+            "$codes = for ($i = 0; $i -lt $products.Count; $i++) { $products.Item($i) }",
+            "foreach ($code in $codes) {",
+            "    $result = Start-Process msiexec.exe -ArgumentList \"/x $code /qn /norestart\" -Wait -PassThru -ErrorAction Stop",
+            "    if ($result.ExitCode -notin 0, 1605, 3010) { throw \"Quick Share uninstall failed ($($result.ExitCode)).\" }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "script": [
+            "$request = '<request protocol=\"3.0\"><os platform=\"win\" version=\"10\" arch=\"x64\"/><app appid=\"{232066FE-FF4D-4C25-83B4-3F8747CF7E3A}\"><updatecheck/></app></request>'",
+            "$reply = Invoke-RestMethod -Uri 'https://update.googleapis.com/service/update2' -Method Post -ContentType 'application/xml' -Body $request -ErrorAction Stop",
+            "$update = $reply.response.app.updatecheck",
+            "$base = @($update.urls.url.codebase) -clike 'https://dl.google.com/*' | Select-Object -First 1",
+            "$file = ($update.manifest.actions.action | Where-Object event -eq 'install' | Select-Object -First 1).run",
+            "'{0} {1}{2}' -f $update.manifest.version, $base, $file"
+        ],
+        "regex": "^(?<version>\\d+(?:\\.\\d+){3}) (?<installer>https://dl\\.google\\.com/release2/Nearby/[\\w.-]+/[\\w.-]+\\.msi)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "$matchInstaller#/setup.msi_"
+            }
+        }
+    }
+}

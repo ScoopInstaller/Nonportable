@@ -7,8 +7,10 @@
     "hash": "534a792c33414d4113ce2be3ba51ffd30fa0a62669180837bbad6e97ad09303c",
     "installer": {
         "script": [
+            "if (Get-Process -Name fman -ErrorAction SilentlyContinue) { Stop-Process -Name fman -Force; Start-Sleep -Seconds 1 }",
             "$mode = if ($global) { '/AllUsers' } else { '/CurrentUser' }",
-            "Start-Process \"$dir\\setup.exe\" -ArgumentList '/S', $mode -Wait | Out-Null",
+            "$proc = Start-Process \"$dir\\setup.exe\" -ArgumentList '/S', $mode -Wait -PassThru",
+            "if ($proc.ExitCode -ne 0) { abort \"fman setup failed with exit code $($proc.ExitCode)\" }",
             "Remove-Item \"$dir\\setup.exe\""
         ]
     },

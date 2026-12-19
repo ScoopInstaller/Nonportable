@@ -1,0 +1,67 @@
+{
+    "version": "4.8.22.0",
+    "description": "Third-party Bilibili UWP client (ywmoyue fork).",
+    "homepage": "https://github.com/ywmoyue/biliuwp-lite",
+    "license": "Unknown",
+    "notes": "Requires Windows 10 2004 or later. This installer imports the app's self-signed certificate into 'Cert:\\LocalMachine\\TrustedPeople'.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ywmoyue/biliuwp-lite/releases/download/v4.8.22.0/BiliLite.Packages_4.8.22.0_x64.zip",
+            "hash": "86fac1ef1a3a6995dd1b6c20befd89d878d72a1de232e2f0954e9daf35f3ff7e"
+        },
+        "32bit": {
+            "url": "https://github.com/ywmoyue/biliuwp-lite/releases/download/v4.8.22.0/BiliLite.Packages_4.8.22.0_x86.zip",
+            "hash": "533cf145e82480fbaaddc29deb3488c02ee4a6296c29365247c535d1b33518ae"
+        }
+    },
+    "installer": {
+        "script": [
+            "if ($global) { error \"Global installation is not supported for $app.\"; break }",
+            "if (!(is_admin)) { error \"Administrator rights are required to install $app.\"; break }",
+            "$ProgressPreference = 'SilentlyContinue'",
+            "Add-Type -AssemblyName System.IO.Compression.FileSystem",
+            "$arch_dir = if ($architecture -eq '64bit') { 'x64' } else { 'x86' }",
+            "$dependencies = @(Get-ChildItem -Path \"$dir\\*\\Dependencies\\$arch_dir\\*.appx\" -File)",
+            "foreach ($dependency in $dependencies) {",
+            "    $archive = [System.IO.Compression.ZipFile]::OpenRead($dependency.FullName)",
+            "    try {",
+            "        $manifest_entry = $archive.GetEntry('AppxManifest.xml')",
+            "        $reader = [System.IO.StreamReader]::new($manifest_entry.Open())",
+            "        try { [xml]$manifest = $reader.ReadToEnd() } finally { $reader.Dispose() }",
+            "    } finally { $archive.Dispose() }",
+            "    $dependency_name = [string]$manifest.Package.Identity.Name",
+            "    $dependency_version = [version]$manifest.Package.Identity.Version",
+            "    $dependency_architecture = [string]$manifest.Package.Identity.ProcessorArchitecture",
+            "    $installed = Get-AppxPackage -Name $dependency_name | Where-Object {",
+            "        ([string]$_.Architecture -eq $dependency_architecture) -and ([version]$_.Version -ge $dependency_version)",
+            "    }",
+            "    if (!$installed) { Add-AppxPackage -Path $dependency.FullName }",
+            "}",
+            "$certificate = Get-ChildItem -Path $dir -Filter '*.cer' -Recurse -File | Select-Object -First 1",
+            "$thumbprint = (Get-PfxCertificate -FilePath $certificate.FullName).Thumbprint",
+            "if (!(Test-Path \"Cert:\\LocalMachine\\TrustedPeople\\$thumbprint\")) {",
+            "    Import-Certificate -FilePath $certificate.FullName -CertStoreLocation 'Cert:\\LocalMachine\\TrustedPeople' | Out-Null",
+            "}",
+            "$package = Get-ChildItem -Path $dir -Filter '*.msix*' -Recurse -File | Select-Object -First 1",
+            "Add-AppxPackage -Path $package.FullName"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    Get-AppxPackage -Name '5422.502643927C6AD' | Remove-AppxPackage",
+            "}"
+        ]
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ywmoyue/biliuwp-lite/releases/download/v$version/BiliLite.Packages_$version_x64.zip"
+            },
+            "32bit": {
+                "url": "https://github.com/ywmoyue/biliuwp-lite/releases/download/v$version/BiliLite.Packages_$version_x86.zip"
+            }
+        }
+    }
+}

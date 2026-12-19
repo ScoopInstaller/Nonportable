@@ -35,21 +35,21 @@
             "    $installed = Get-AppxPackage -Name $dependency_name | Where-Object {",
             "        ([string]$_.Architecture -eq $dependency_architecture) -and ([version]$_.Version -ge $dependency_version)",
             "    }",
-            "    if (!$installed) { Add-AppxPackage -Path $dependency.FullName }",
+            "    if (!$installed) { Add-AppxPackage -Path $dependency.FullName -ErrorAction Stop }",
             "}",
             "$certificate = Get-ChildItem -Path $dir -Filter '*.cer' -Recurse -File | Select-Object -First 1",
             "$thumbprint = (Get-PfxCertificate -FilePath $certificate.FullName).Thumbprint",
             "if (!(Test-Path \"Cert:\\LocalMachine\\TrustedPeople\\$thumbprint\")) {",
-            "    Import-Certificate -FilePath $certificate.FullName -CertStoreLocation 'Cert:\\LocalMachine\\TrustedPeople' | Out-Null",
+            "    Import-Certificate -FilePath $certificate.FullName -CertStoreLocation 'Cert:\\LocalMachine\\TrustedPeople' -ErrorAction Stop | Out-Null",
             "}",
             "$package = Get-ChildItem -Path $dir -Filter '*.msix*' -Recurse -File | Select-Object -First 1",
-            "Add-AppxPackage -Path $package.FullName"
+            "Add-AppxPackage -Path $package.FullName -ErrorAction Stop"
         ]
     },
     "uninstaller": {
         "script": [
             "if ($cmd -eq 'uninstall') {",
-            "    Get-AppxPackage -Name '5422.502643927C6AD' | Remove-AppxPackage",
+            "    Get-AppxPackage -Name '5422.502643927C6AD' | Remove-AppxPackage -ErrorAction Stop",
             "}"
         ]
     },

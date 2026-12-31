@@ -24,7 +24,7 @@
     },
     "checkver": {
         "github": "https://api.github.com/repos/ivpn/desktop-app/releases",
-        "jsonpath": "$[*].body",
+        "jsonpath": "$[?(@.prerelease == false)].body",
         "regex": "IVPN-Client-v([\\d.]+)\\.exe"
     },
     "autoupdate": {

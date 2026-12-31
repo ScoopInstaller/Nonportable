@@ -1,5 +1,5 @@
 {
-    "version": "15.83.3",
+    "version": "15.85.6",
     "description": "Software for remote control, desktop sharing, online meetings, web conferencing and file transfer between computers.",
     "homepage": "https://www.teamviewer.com/",
     "license": {
@@ -9,11 +9,11 @@
     "architecture": {
         "64bit": {
             "url": "https://dl.teamviewer.com/download/version_15x/TeamViewer_Setup_x64.exe#/setup.exe",
-            "hash": "03314d9a82833e4b5e817446dab8566085a04536ac600bbb5473a013c39676d2"
+            "hash": "353bb12254940aba1f17408b828827f8eecf4c20651d79aec7df01ebda4dc9b4"
         },
         "32bit": {
             "url": "https://dl.teamviewer.com/download/version_15x/TeamViewer_Setup.exe#/setup.exe",
-            "hash": "9e197025ee3ce95a9c81504123be84aa10abd287054f4c7b094f2fd57056c11a"
+            "hash": "b5e71a621b54c9356ff208f6e3b3dc1a79a63dc9fd3f4a806fdd7e938fcd0257"
         }
     },
     "installer": {
@@ -47,7 +47,7 @@
     "checkver": {
         "useragent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/101.0.4951.26 Safari/537.36",
         "url": "https://www.teamviewer.com/en-us/download/portal/windows/",
-        "regex": "<span data-dl-version-label>([\\d.]+)<\\/span>"
+        "regex": "Current version[^\\d]*([\\d.]+)</span>"
     },
     "autoupdate": {
         "architecture": {

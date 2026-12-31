@@ -1,16 +1,16 @@
 {
-    "version": "1.5.0.1425b",
+    "version": "1.5.0.1427b",
     "description": "Locate files and folders by name instantly.",
     "homepage": "https://www.voidtools.com",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "http://www.voidtools.com/Everything-1.5.0.1425b.x64-Setup.exe",
-            "hash": "8d4ad1c5364ab78471ff71afe5510abbb965ee26c61159ac380c144fa80a2634"
+            "url": "http://www.voidtools.com/Everything-1.5.0.1427b.x64-Setup.exe",
+            "hash": "6e0ebf4c8da277032f879b47a6d0e3c24abceec6e05121b2b552ab190da783a7"
         },
         "32bit": {
-            "url": "http://www.voidtools.com/Everything-1.5.0.1425b.x86-Setup.exe",
-            "hash": "65afc28ca1820fb1b532cbd1015b1b811bd4232993f996f7d06daf94072bfbbe"
+            "url": "http://www.voidtools.com/Everything-1.5.0.1427b.x86-Setup.exe",
+            "hash": "09f84f5d228f34565c6f10ecd63944b76e058421b614e816a5e881cfd3055f6b"
         }
     },
     "pre_install": "if (-not (is_admin)) { abort \"`n[ERROR]  $app requires admin rights to $cmd.\" }",

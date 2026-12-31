@@ -1,10 +1,10 @@
 {
-    "version": "2.0.32",
+    "version": "2.0.36",
     "description": "The ultimate automation scripting language for Windows.",
     "homepage": "https://www.autohotkey.com/",
     "license": "GPL-2.0-or-later",
-    "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.32/AutoHotkey_2.0.32_setup.exe#/setup.exe",
-    "hash": "e65a99001b9c4c4336b464cae77bb32b793a582dbcbcbd349606412df5226a7d",
+    "url": "https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.36/AutoHotkey_2.0.36_setup.exe#/setup.exe",
+    "hash": "af6463d84e5b94592b5a1d7b3d8b4918c87c1be96f6ce7a5953a719c436d9e84",
     "installer": {
         "script": [
             "if ($global) { abort \"`n[ERROR]  Global install currently not supported due to uninstall issue https://github.com/ScoopInstaller/Scoop/issues/6452\" }",

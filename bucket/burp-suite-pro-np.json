@@ -1,6 +1,6 @@
 {
     "##": "Deprecate this manifest after 2027-01-01.",
-    "version": "2026.11.3",
+    "version": "2026.12.4",
     "description": "An application that comes with set of tools used for penetration and security testing of web applications (Deprecated, please use `nonportable/burp-suite-np` instead).",
     "homepage": "https://portswigger.net/burp",
     "license": {
@@ -13,12 +13,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://portswigger.net/burp/releases/download?product=desktop&version=2026.11.3&type=WindowsX64#/setup.exe",
-            "hash": "f7537619ca466914042ea63e7bb53471a4ab4487b51d53e7db3389a9463a5158"
+            "url": "https://portswigger.net/burp/releases/download?product=desktop&version=2026.12.4&type=WindowsX64#/setup.exe",
+            "hash": "8403711d864e6fd73c61d3e4ab99c31bc3a1472ea0d9fdb424a9cff8877d23bb"
         },
         "arm64": {
-            "url": "https://portswigger.net/burp/releases/download?product=desktop&version=2026.11.3&type=WindowsArm64#/setup.exe",
-            "hash": "797c9c6de1cd082e3fc6b6adf8f0c764afc2867395eba9f02b8fbd28a62e2094"
+            "url": "https://portswigger.net/burp/releases/download?product=desktop&version=2026.12.4&type=WindowsArm64#/setup.exe",
+            "hash": "591323cc8071513380f5293e9d8349b63f89101197467045dc6e4dc817547971"
         }
     },
     "post_install": [

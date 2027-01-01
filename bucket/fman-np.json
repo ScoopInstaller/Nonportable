@@ -1,37 +1,35 @@
 {
-    "version": "1.7.3",
+    "version": "1.7.5",
     "description": "Dual-pane file manager.",
     "homepage": "https://fman.io",
-    "license": {
-        "identifier": "Proprietary",
-        "url": "https://fman.io/legal"
-    },
-    "url": "https://download.fman.io/1.7.3/fmanSetup.exe#/setup.exe",
-    "hash": "bef3c861f84c668af77780133477fc44df09e899e7399a55eb6c1147845d1cbc",
+    "license": "MIT",
+    "url": "https://github.com/mherrmann/fman/releases/download/v1.7.5/fman-1.7.5-windows-x64.exe#/setup.exe",
+    "hash": "534a792c33414d4113ce2be3ba51ffd30fa0a62669180837bbad6e97ad09303c",
     "installer": {
         "script": [
-            "Start-Process \"$dir\\setup.exe\" -ArgumentList '/S' | Out-Null",
-            "",
-            "while ($true) {",
-            "    if (Get-Process -Name fman -ErrorAction SilentlyContinue) { Stop-Process -Name fman -Force }",
-            "    if (!(Get-Process -Name setup -ErrorAction SilentlyContinue)) { break }",
-            "    Start-Sleep -Seconds 1",
-            "}",
-            "",
+            "if (Get-Process -Name fman -ErrorAction SilentlyContinue) { Stop-Process -Name fman -Force; Start-Sleep -Seconds 1 }",
+            "$mode = if ($global) { '/AllUsers' } else { '/CurrentUser' }",
+            "$proc = Start-Process \"$dir\\setup.exe\" -ArgumentList '/S', $mode -Wait -PassThru",
+            "if ($proc.ExitCode -ne 0) { abort \"fman setup failed with exit code $($proc.ExitCode)\" }",
             "Remove-Item \"$dir\\setup.exe\""
         ]
     },
     "uninstaller": {
         "script": [
-            "Start-Process \"$env:LOCALAPPDATA\\fman\\uninstall.exe\" -ArgumentList '/S' -Wait -Verb RunAs | Out-Null",
+            "$mode = if ($global) { '/AllUsers' } else { '/CurrentUser' }",
+            "$hive = if ($global) { 'HKLM' } else { 'HKCU' }",
+            "$instdir = (Get-ItemProperty -Path \"${hive}:\\Software\\fman\" -ErrorAction Ignore).'(default)'",
+            "if (!$instdir -and $global) { $instdir = (Get-ItemProperty -Path 'HKLM:\\Software\\WOW6432Node\\fman' -ErrorAction Ignore).'(default)' }",
+            "if (!$instdir) { warn 'Could not find the fman install folder in the registry.'; return }",
+            "Start-Process \"$instdir\\uninstall.exe\" -ArgumentList '/S', $mode -Wait | Out-Null",
             "shortcut_folder $global | Split-Path | Get-ChildItem -Filter 'fman.lnk' | Remove-Item"
         ]
     },
     "checkver": {
-        "url": "https://fman.io/changelog",
-        "regex": "Version ([\\d.]+)"
+        "url": "https://api.github.com/repos/mherrmann/fman/releases",
+        "regex": "fman-([\\d.]+)-windows-x64\\.exe"
     },
     "autoupdate": {
-        "url": "https://download.fman.io/$version/fmanSetup.exe#/setup.exe"
+        "url": "https://github.com/mherrmann/fman/releases/download/v$version/fman-$version-windows-x64.exe#/setup.exe"
     }
 }

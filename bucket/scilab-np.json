@@ -1,28 +1,31 @@
 {
-    "version": "6.1.1",
+    "version": "2027.0.0",
     "homepage": "https://www.scilab.org/",
     "description": "A free and open source software for numerical computation, created for scientists and engineers.",
     "license": "GPL-2.0",
     "architecture": {
-        "32bit": {
-            "url": "https://oos.eu-west-2.outscale.com/scilab-releases/6.1.1/scilab-6.1.1.exe#/setup.exe",
-            "hash": "43336cda96251d3dde9106fc5f1302ae722ab83e8a6bf894dff3238ea02be779"
-        },
         "64bit": {
-            "url": "https://oos.eu-west-2.outscale.com/scilab-releases/6.1.1/scilab-6.1.1_x64.exe#/setup.exe",
-            "hash": "349f40c2b2906003ce82c4a8a37fc4dee4cf85bb3eb783020cc7e8ae815a6a0d"
+            "url": "https://oos.eu-west-2.outscale.com/scilab-releases/2027.0.0/scilab-2027.0.0.bin.x64.exe#/setup.exe",
+            "hash": "08547daa285c2f129b0da8d4beaa8952d308e1314f2b95fc61d27fdad08a12af"
+        },
+        "arm64": {
+            "url": "https://oos.eu-west-2.outscale.com/scilab-releases/2027.0.0/scilab-2027.0.0.bin.arm64.exe#/setup.exe",
+            "hash": "78595420bb267a8d41191db87c3537ac043f8c7bed6679f47cb0cf0fed68aaf2"
         }
     },
     "post_install": "Start-Process \"$dir\\setup.exe\" -Wait -Args @('/SP-', \"/DIR=$dir\", '/VERYSILENT', '/CURRENTUSER', '/SUPPRESSMSGBOXES'); Remove-Item \"$dir\\setup.exe\"",
     "pre_uninstall": "Start-Process \"$dir\\unins000.exe\" -Wait -Args @('/VERYSILENT', '/SUPPRESSMSGBOXES'); Start-Sleep -Seconds 2",
-    "checkver": "Scilab\\s([\\d.]+)",
+    "checkver": {
+        "url": "https://www.scilab.org/download",
+        "regex": "scilab-([\\d.]+)\\.bin\\.x64\\.exe"
+    },
     "autoupdate": {
         "architecture": {
-            "32bit": {
-                "url": "https://oos.eu-west-2.outscale.com/scilab-releases/$version/scilab-$version.exe#/setup.exe"
-            },
             "64bit": {
-                "url": "https://oos.eu-west-2.outscale.com/scilab-releases/$version/scilab-$version_x64.exe#/setup.exe"
+                "url": "https://oos.eu-west-2.outscale.com/scilab-releases/$version/scilab-$version.bin.x64.exe#/setup.exe"
+            },
+            "arm64": {
+                "url": "https://oos.eu-west-2.outscale.com/scilab-releases/$version/scilab-$version.bin.arm64.exe#/setup.exe"
             }
         }
     }
